@@ -1,60 +1,50 @@
-## Kotlin Prime Number 🔢 🎖️ 💥
+# Kotlin Prime Number
 
-![Kotlin Prime Number](https://www.zealousweb.com/wp-content/uploads/2020/05/Banner-2.jpg)
+[![CI](https://github.com/halilozel1903/KotlinPrimeNumber/actions/workflows/ci.yml/badge.svg)](https://github.com/halilozel1903/KotlinPrimeNumber/actions/workflows/ci.yml)
 
-A prime number is a positive integer greater than 1 that has no positive integer divisors other than 1 and itself. In other words, a prime number is a number that can only be divided evenly by 1 and itself.
+A small Kotlin program that finds prime numbers.
 
-Here's a simple program in `Kotlin` to find all prime numbers up to a given number:
+A **prime number** is greater than 1 and can only be divided evenly by 1 and itself. 7 is prime. 9 is not, because 3 × 3 = 9.
+
+## Testing one number
 
 ```kotlin
-fun main() {
-    val limit = 20
-    println("Prime numbers up to $limit: ${(2..limit).filter { it.isPrime() }.joinToString(", ")}")
+fun Int.isPrime(): Boolean {
+    if (this < 2) return false
+    var divisor = 2
+    while (divisor <= this / divisor) {
+        if (this % divisor == 0) return false
+        divisor++
+    }
+    return true
 }
-
-fun Int.isPrime(): Boolean = this <= 1 || (2 until this).none { this % it == 0 }
 ```
-In this program, we start by setting a variable limit to the maximum number we want to check for prime numbers. In this case, we've set it to `20`.
 
-Next, we print a message to indicate that we're looking for prime numbers up to the limit.
+If a number has a divisor above its square root, it also has one below it. So the loop can stop at the square root: about 46,000 steps for the largest `Int`, not 2 billion.
 
-We then use a for loop to iterate through all the numbers from 2 up to the limit. For each number, we call the `isPrime()` to determine whether it's a prime number.
+## Finding all primes up to a limit
 
-The `isPrime()` takes an integer parameter number and returns a boolean value indicating whether it's a prime number. First, we check if the number is less than or equal to 1, in which case it's not a prime number. Then we use another for loop to check all the numbers from 2 up to one less than the number itself. If we find any number that divides the number evenly, we know it's not a prime number and we return false. If we make it through the entire loop without finding a divisor, we know the number is a prime number and we return true.
+`primesUpTo` uses the sieve of Eratosthenes. It takes each prime in turn and crosses out its multiples. What is left is prime.
 
-When we run the program, it will output all the prime numbers up to the limit we set:
-
-```kotlin
-Prime numbers up to 20: 2 3 5 7 11 13 17 19
+```text
+Prime numbers up to 20: 2, 3, 5, 7, 11, 13, 17, 19
 ```
-## Donation 💸
 
-You can support by buying a coffee. ☕️
+Both functions are in [`Main.kt`](src/main/kotlin/Main.kt).
 
-[!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/halilozel1903)
+## Run
 
+You need JDK 17 or newer. The Gradle wrapper downloads the rest.
 
-## License ℹ️
+```sh
+./gradlew run
+./gradlew test
 ```
-MIT License
 
-Copyright (c) 2024 Halil OZEL
+## Support
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+If this project helps you, you can [buy me a coffee](https://www.buymeacoffee.com/halilozel1903).
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+## License
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
+MIT, see [LICENSE](LICENSE).
