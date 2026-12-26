@@ -26,9 +26,7 @@ If a number has a divisor above its square root, it also has one below it. So th
 
 `primesUpTo` uses the sieve of Eratosthenes. It takes each prime in turn and crosses out its multiples. What is left is prime.
 
-```text
-Prime numbers up to 20: 2, 3, 5, 7, 11, 13, 17, 19
-```
+<img src="docs/screenshots/output.png" width="562" alt="Terminal with the output of ./gradlew -q run">
 
 Both functions are in [`Main.kt`](src/main/kotlin/Main.kt).
 
